@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="geo.region" content="US-TX">
+  <meta name="geo.placename" content="Beaumont">
+  <meta name="geo.position" content="30.0802;-94.1266">
+  <meta name="ICBM" content="30.0802, -94.1266">
+  <title>AI Turf Visualizer | Texla Turf</title>
+  <meta name="description" content="Upload a photo of your yard and see what it looks like with artificial turf installed. Free AI visualization tool by Texla Turf.">
+  <link rel="canonical" href="https://texlaturf.com/visualizer.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Turf Visualizer | Texla Turf">
+  <meta property="og:description" content="Upload a photo of your yard and see what it would look like with artificial turf. Free AI visualizer tool.">
+  <meta property="og:url" content="https://texlaturf.com/visualizer.html">
+  <meta property="og:image" content="https://texlaturf.com/images/Port%20Arthur%20After-cropped.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .viz-app {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Upload area */
+    .viz-upload {
+      border: 2px dashed rgba(255,255,255,0.15);
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: all 0.3s var(--ease);
+      cursor: pointer;
+      position: relative;
+    }
+    .viz-upload:hover, .viz-upload.--dragover {
+      border-color: var(--green-bright);
+      background: rgba(111,191,115,0.05);
+    }
+    .viz-upload__icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .viz-upload__text {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+    .viz-upload__hint {
+      font-size: 0.8rem;
+      color: var(--text-gray);
+    }
+    .viz-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Instructions input */
+    .viz-instructions {
+      margin-top: 1.5rem;
+    }
+    .viz-instructions label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-gray);
+      margin-bottom: 0.5rem;
+    }
+    .viz-instructions textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      min-height: 80px;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+    .viz-instructions textarea:focus {
+      outline: none;
+      border-color: var(--green-bright);
+    }
+
+    /* Transform button */
+    .viz-transform-btn {
+      margin-top: 1.5rem;
+      width: 100%;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+    }
+    .viz-transform-btn:hover:not(:disabled) {
+      background: var(--green-light);
+    }
+    .viz-transform-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Preview */
+    .viz-preview {
+      margin-top: 2rem;
+      display: none;
+    }
+    .viz-preview.--active { display: block; }
+    .viz-preview__images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 600px) {
+      .viz-preview__images { grid-template-columns: 1fr; }
+    }
+    .viz-preview__card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .viz-preview__card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+    .viz-preview__card-label {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Loading state */
+    .viz-loading {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .viz-loading.--active { display: block; }
+    .viz-loading__spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255,255,255,0.1);
+      border-top-color: var(--green-bright);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .viz-loading__text {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    /* Error state */
+    .viz-error {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid rgba(255,100,100,0.3);
+      background: rgba(255,100,100,0.05);
+      color: #ff9999;
+      font-size: 0.85rem;
+    }
+    .viz-error.--active { display: block; }
+
+    /* Download button */
+    .viz-download {
+      margin-top: 1rem;
+      display: none;
+    }
+    .viz-download.--active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav --scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="/" class="nav__logo"><img src="/images/Texcla-e467a1c.png" alt="Texla Turf" class="nav__logo-img"></a><span class="nav__vet">Veteran Owned</span>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="/services.html" class="nav__link">Services</a></li>
+        <li><a href="/gallery.html" class="nav__link">Gallery</a></li>
+        <li><a href="/visualizer.html" class="nav__link" style="color:var(--white)">Visualizer</a></li>
+        <li><a href="/contact.html" class="nav__cta">Get a Quote</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="section" style="padding-top:8rem; padding-bottom:2rem;">
+    <div class="container">
+      <div class="viz-app">
+        <p class="t-label mb-3 reveal">Free Tool</p>
+        <h1 class="t-display --lg reveal">AI Turf <em class="t-italic">Visualizer.</em></h1>
+        <p class="t-body mt-4 mb-6 reveal" style="max-width:550px;">Upload a photo of your yard, patio, or pool area. Our AI will show you what it looks like with artificial turf installed. Takes about 30 seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Example -->
+  <section class="section" style="padding-top:0; padding-bottom:2rem;">
+    <div class="container">
+      <div class="viz-app">
+        <p class="t-label mb-3 reveal">Example Result</p>
+        <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+          <div style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.08);">
+            <picture><source srcset="images/demo-before.webp" type="image/webp"><img src="images/demo-before.jpg?v=2" alt="Patchy yard by pool before AI visualization" style="width:100%; aspect-ratio:1; object-fit:cover;"></picture>
+            <span style="position:absolute; top:0.75rem; left:0.75rem; padding:0.3rem 0.75rem; font-size:0.65rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px);">Original</span>
+          </div>
+          <div style="position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.08);">
+            <picture><source srcset="images/demo-after.webp" type="image/webp"><img src="images/demo-after.jpg?v=2" alt="Same yard visualized with artificial turf" style="width:100%; aspect-ratio:1; object-fit:cover;"></picture>
+            <span style="position:absolute; top:0.75rem; left:0.75rem; padding:0.3rem 0.75rem; font-size:0.65rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; background:rgba(74,124,89,0.8); backdrop-filter:blur(4px);">With Turf</span>
+          </div>
+        </div>
+        <p class="t-body reveal" style="font-size:0.85rem; color:var(--text-gray); text-align:center;">This is an actual result from our visualizer. Not a mockup. Try it yourself below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visualizer Tool -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="viz-app reveal">
+        <!-- Upload -->
+        <div class="viz-upload" id="vizUpload">
+          <input type="file" id="vizFile" accept="image/*">
+          <div class="viz-upload__icon">📷</div>
+          <p class="viz-upload__text">Drop a photo here or click to upload</p>
+          <p class="viz-upload__hint">JPG or PNG, up to 10MB</p>
+        </div>
+
+        <!-- Instructions -->
+        <div class="viz-instructions">
+          <label for="vizInstructions">Additional instructions (optional)</label>
+          <textarea id="vizInstructions" placeholder="e.g. 'Replace just the grass area, keep the pool and patio as-is' or 'Add a putting green in the back corner'"></textarea>
+        </div>
+
+        <!-- Transform Button -->
+        <button class="viz-transform-btn" id="vizTransform" disabled>
+          Transform My Yard
+        </button>
+
+        <!-- Error -->
+        <div class="viz-error" id="vizError"></div>
+
+        <!-- Loading -->
+        <div class="viz-loading" id="vizLoading">
+          <div class="viz-loading__spinner"></div>
+          <p class="viz-loading__text">Transforming your yard... this takes about 30 seconds.</p>
+        </div>
+
+        <!-- Result -->
+        <div class="viz-preview" id="vizPreview">
+          <p class="t-label mb-3">Result</p>
+          <div class="viz-preview__images">
+            <div class="viz-preview__card">
+              <img id="vizOriginal" src="" alt="Original photo">
+              <span class="viz-preview__card-label">Original</span>
+            </div>
+            <div class="viz-preview__card">
+              <img id="vizResult" src="" alt="With artificial turf">
+              <span class="viz-preview__card-label">With Turf</span>
+            </div>
+          </div>
+          <div class="viz-download" id="vizDownload">
+            <a id="vizDownloadLink" class="btn --primary" download="texla-turf-visualization.jpg">Download Result <span class="btn__arrow">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" style="background:var(--dark);">
+    <div class="container">
+      <div style="max-width:700px; margin:0 auto; text-align:center;">
+        <p class="t-label mb-3 reveal">How It Works</p>
+        <h2 class="t-display --md mb-8 reveal">Three steps, <em class="t-italic">thirty seconds.</em></h2>
+        <div class="grid --3col stagger" style="text-align:center;">
+          <div>
+            <div style="font-size:2.5rem; margin-bottom:1rem;">📷</div>
+            <h3 style="font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;">Upload</h3>
+            <p class="t-body" style="font-size:0.85rem;">Take a photo of your yard, pool area, or patio and upload it.</p>
+          </div>
+          <div>
+            <div style="font-size:2.5rem; margin-bottom:1rem;">🤖</div>
+            <h3 style="font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;">Transform</h3>
+            <p class="t-body" style="font-size:0.85rem;">Our AI replaces the grass and dirt with realistic artificial turf.</p>
+          </div>
+          <div>
+            <div style="font-size:2.5rem; margin-bottom:1rem;">✅</div>
+            <h3 style="font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;">Decide</h3>
+            <p class="t-body" style="font-size:0.85rem;">See the result and decide if turf is right for your space.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section contact-cta">
+    <div class="container">
+      <div class="contact-cta__inner reveal">
+        <p class="t-label mb-3">Like What You See?</p>
+        <h2 class="t-display --lg">Let's make it <em class="t-italic">real.</em></h2>
+        <a href="tel:4095539447" class="contact-cta__phone">(409) 553-9447</a>
+        <p class="t-body mt-4" style="max-width:500px;margin:1rem auto 2rem;">Ready to pull the trigger? Call Rob for a free on-site quote.</p>
+        <a href="/contact.html" class="btn --primary">Get a Quote <span class="btn__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name"><img src="/images/Texcla-e467a1c.png" alt="Texla Turf" style="height:28px; width:auto;"></div>
+          <p class="footer__desc">Veteran owned artificial turf installation in Southeast Texas &amp; Southwest Louisiana.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Pages</h4>
+          <ul class="footer__links">
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/gallery.html">Gallery</a></li>
+            <li><a href="/visualizer.html">AI Visualizer</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Contact</h4>
+          <ul class="footer__links">
+            <li><a href="tel:4095539447">(409) 553-9447</a></li>
+            <li><a href="mailto:Rob@TexlaTurf.com">Rob@TexlaTurf.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Service Area</h4>
+          <ul class="footer__links">
+            <li>Beaumont</li>
+            <li>Port Arthur</li>
+            <li>Lumberton</li>
+            <li>Vidor</li>
+            <li>Orange</li>
+            <li>Nederland</li>
+            <li>Lake Charles</li>
+            <li>Sulphur</li>
+            <li>DeQuincy</li>
+            <li>Westlake</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Texla Turf. All rights reserved.</span>
+        <span>Southeast Texas &amp; Southwest Louisiana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="visualizer.js"></script>
+</body>
+</html>

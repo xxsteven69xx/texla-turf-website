@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="geo.region" content="US-TX">
+  <meta name="geo.placename" content="Beaumont">
+  <meta name="geo.position" content="30.0802;-94.1266">
+  <meta name="ICBM" content="30.0802, -94.1266">
+  <title>Contact | Texla Turf</title>
+  <meta name="description" content="Get a free quote for artificial turf installation. Call (409) 553-9447 or send us a message. Southeast Texas &amp; Southwest Louisiana.">
+  <link rel="canonical" href="https://texlaturf.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Texla Turf">
+  <meta property="og:description" content="Get a free quote for artificial turf installation. Call (409) 553-9447.">
+  <meta property="og:url" content="https://texlaturf.com/contact.html">
+  <meta property="og:image" content="https://texlaturf.com/images/Port%20Arthur%20After-cropped.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-gray);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.3s var(--ease);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--green-bright);
+    }
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .form-group select option {
+      background: var(--dark);
+    }
+    .contact-info-card {
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 1.25rem;
+    }
+    .contact-info-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .contact-info-card p,
+    .contact-info-card a {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+    .contact-info-card a:hover {
+      color: var(--green-bright);
+    }
+    .form-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+    }
+    .form-submit:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav --scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="/" class="nav__logo"><img src="/images/Texcla-e467a1c.png" alt="Texla Turf" class="nav__logo-img"></a><span class="nav__vet">Veteran Owned</span>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="/services.html" class="nav__link">Services</a></li>
+        <li><a href="/gallery.html" class="nav__link">Gallery</a></li>
+        <li><a href="/visualizer.html" class="nav__link">Visualizer</a></li>
+        <li><a href="/contact.html" class="nav__cta" style="border-color:var(--green-bright)">Get a Quote</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="section" style="padding-top:8rem; padding-bottom:2rem;">
+    <div class="container">
+      <p class="t-label mb-3 reveal">Get in Touch</p>
+      <h1 class="t-display --xl reveal">Let's talk <em class="t-italic">turf.</em></h1>
+      <p class="t-body mt-4 reveal" style="max-width:550px;">Call, email, or fill out the form. We respond same day. Rob will come out, look at your site, and give you a straight quote. No pressure, no upsells.</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="section" style="padding-top:1rem;">
+    <div class="container">
+      <div class="grid --2col" style="gap:3rem; align-items:start;">
+        <!-- Form -->
+        <div class="reveal">
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="(409) 555-1234">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="service">What are you interested in?</label>
+              <select id="service" name="service">
+                <option value="">Select a service...</option>
+                <option value="Turf Installation">Turf Installation</option>
+                <option value="Putting Green">Putting Green</option>
+                <option value="Pool Surround">Pool Surround</option>
+                <option value="Pet-Friendly Turf">Pet-Friendly Turf</option>
+                <option value="Commercial Install">Commercial Install</option>
+                <option value="Bocce Court">Bocce Court</option>
+                <option value="Maintenance / Repair">Maintenance / Repair</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Tell us about your project</label>
+              <textarea id="message" name="message" placeholder="What are you thinking? Rough size, timeline, anything that helps us understand what you need."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Message <span>→</span></button>
+            <p style="font-size:0.8rem; color:var(--text-gray); margin-top:0.75rem;">This will open your email app with a pre-filled message to Rob.</p>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="reveal">
+          <div class="contact-info-card">
+            <h3>Call Rob</h3>
+            <p><a href="tel:4095539447" style="font-size:1.25rem; color:var(--white); font-weight:600;">(409) 553-9447</a></p>
+            <p style="margin-top:0.5rem;">Best time to call: mornings or after 3 PM.<br>If he doesn't pick up, leave a message. He'll call back.</p>
+          </div>
+
+          <div class="contact-info-card">
+            <h3>Email</h3>
+            <p><a href="mailto:Rob@TexlaTurf.com">Rob@TexlaTurf.com</a></p>
+          </div>
+
+          <div class="contact-info-card">
+            <h3>Service Area</h3>
+            <p>We work across Southeast Texas &amp; Southwest Louisiana. Beaumont, Port Arthur, Lumberton, Vidor, Orange, Nederland, Lake Charles, Sulphur, DeQuincy, Westlake, and surrounding areas. If you're nearby, we'll come to you.</p>
+          </div>
+
+          <div class="contact-info-card">
+            <h3>What to Expect</h3>
+            <p>1. You reach out<br>
+            2. We schedule a site visit<br>
+            3. We walk the property and take measurements<br>
+            4. You get a written quote within a couple days<br>
+            5. If you're good, we schedule the install</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name"><img src="/images/Texcla-e467a1c.png" alt="Texla Turf" style="height:28px; width:auto;"></div>
+          <p class="footer__desc">Veteran owned artificial turf installation in Southeast Texas &amp; Southwest Louisiana.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Pages</h4>
+          <ul class="footer__links">
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/gallery.html">Gallery</a></li>
+            <li><a href="/visualizer.html">AI Visualizer</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Contact</h4>
+          <ul class="footer__links">
+            <li><a href="tel:4095539447">(409) 553-9447</a></li>
+            <li><a href="mailto:Rob@TexlaTurf.com">Rob@TexlaTurf.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Service Area</h4>
+          <ul class="footer__links">
+            <li>Beaumont</li>
+            <li>Port Arthur</li>
+            <li>Lumberton</li>
+            <li>Vidor</li>
+            <li>Orange</li>
+            <li>Nederland</li>
+            <li>Lake Charles</li>
+            <li>Sulphur</li>
+            <li>DeQuincy</li>
+            <li>Westlake</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Texla Turf. All rights reserved.</span>
+        <span>Southeast Texas &amp; Southwest Louisiana</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+  (function(){
+    var form = document.getElementById('contactForm');
+    if (!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = (form.name.value || '').trim();
+      var phone = (form.phone.value || '').trim();
+      var email = (form.email.value || '').trim();
+      var service = form.service.value || '';
+      var message = (form.message.value || '').trim();
+      if (!name) { form.name.focus(); return; }
+      var subject = 'Quote Request' + (service ? ' — ' + service : '') + ' from ' + name;
+      var body = 'Name: ' + name + '\n';
+      if (phone) body += 'Phone: ' + phone + '\n';
+      if (email) body += 'Email: ' + email + '\n';
+      if (service) body += 'Service: ' + service + '\n';
+      body += '\n' + (message || '(No additional details provided)');
+      window.location.href = 'mailto:Rob@TexlaTurf.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  })();
+  </script>
+</body>
+</html>

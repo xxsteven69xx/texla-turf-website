@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Turf Visualizer — Texla Turf</title>
+  <meta name="description" content="Upload a photo of your yard and see what it looks like with artificial turf installed. Free AI visualization tool from Texla Turf.">
+  <meta name="author" content="Texla Turf">
+  <meta property="og:title" content="AI Turf Visualizer — Texla Turf">
+  <meta property="og:description" content="See your yard with artificial turf before you buy. Upload a photo, get a result in ~30 seconds.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Texla Turf home">
+      <img src="images/Texcla-e467a1c.png" alt="Texla Turf logo" width="40" height="40">
+      Texla Turf
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="visualizer.html">AI Visualizer</a>
+      <a href="contact.html" class="nav-cta">Get a Quote</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- Visualizer page -->
+<main class="visualizer-page">
+  <div class="container">
+    <div class="visualizer-wrap">
+
+      <!-- Header -->
+      <div class="viz-header">
+        <span class="section-label">Free Tool</span>
+        <h1>See Your Yard With Turf</h1>
+        <p>Upload a photo and our AI will show you what it looks like with artificial turf installed. Takes about 30 seconds.</p>
+      </div>
+
+      <!-- Loading state -->
+      <div class="loading-section" id="loadingSection" aria-live="polite" aria-busy="true">
+        <span class="loader-icon" aria-hidden="true">🌿</span>
+        <h2 class="loader-title">Creating Your Visualization</h2>
+        <p class="loader-subtitle" id="loadingText">Preparing your image...</p>
+        <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+          <span class="progress-step active" id="step1">
+            <span class="step-icon" aria-hidden="true">○</span> Prepare
+          </span>
+          <span class="progress-step" id="step2">
+            <span class="step-icon" aria-hidden="true">○</span> Upload
+          </span>
+          <span class="progress-step" id="step3">
+            <span class="step-icon" aria-hidden="true">○</span> Generate
+          </span>
+        </div>
+      </div>
+
+      <!-- Result state -->
+      <div class="result-section" id="resultSection">
+        <div class="result-header">
+          <h2>Your Turf Transformation</h2>
+          <p>Drag the slider left and right to compare before and after.</p>
+        </div>
+
+        <div class="slider-outer">
+          <div class="ba-slider" id="beforeAfterSlider" role="img" aria-label="Before and after turf comparison slider">
+            <img src="" alt="Original yard photo" class="base-image" id="beforeImage">
+            <img src="" alt="Yard with artificial turf" class="after-image" id="afterImage">
+            <div class="slider-handle" aria-hidden="true">&#8644;</div>
+            <div class="slider-line" aria-hidden="true"></div>
+            <div class="label-before" aria-hidden="true">Before</div>
+            <div class="label-after" aria-hidden="true">After</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-action primary" id="downloadBtn">
+            &#8595; Download Result
+          </button>
+          <button class="btn-action" id="downloadOriginalBtn">
+            &#128444; Download Original
+          </button>
+          <button class="btn-action" id="shareBtn">
+            &#8679; Share
+          </button>
+          <button class="btn-action" id="newPhotoBtn">
+            &#128247; New Photo
+          </button>
+        </div>
+
+        <div style="margin-top: 24px; padding: 20px; background: var(--green-pale); border-radius: var(--radius); border: 1px solid var(--green-light);">
+          <p style="font-size: 0.9rem; color: var(--green-dark); font-weight: 500;">
+            Like what you see? Call Rob at <a href="tel:4095539447" style="color: var(--green-dark); font-weight: 700;">(409) 553-9447</a> or <a href="contact.html" style="color: var(--green-dark); font-weight: 700; text-decoration: underline;">send a message</a> for a free quote.
+          </p>
+        </div>
+      </div>
+
+      <!-- Upload section -->
+      <div id="heroSection">
+        <!-- Drop zone -->
+        <div class="dropzone" id="dropzone" role="button" aria-label="Upload photo — click or drag an image here">
+          <input type="file" id="fileInput" class="file-input" accept="image/*" aria-label="Choose image file">
+          <div class="dropzone-content" aria-hidden="true">
+            <div class="dropzone-icon">&#9651;</div>
+            <span class="dropzone-text">Drop your photo here or click to browse</span>
+            <span class="dropzone-hint">JPG, PNG, WebP — up to 40MB</span>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-section" id="previewSection">
+          <div class="preview-container">
+            <img src="" alt="Selected photo preview" class="preview-thumb" id="previewThumb">
+            <div class="preview-info">
+              <div class="preview-name" id="previewName">photo.jpg</div>
+              <div class="preview-size" id="previewSize">—</div>
+            </div>
+            <button class="preview-change" id="changeFileBtn" type="button">Change</button>
+          </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions-wrapper">
+          <label for="instructionsInput" class="instructions-label">
+            Additional Instructions <span style="font-weight:400; color: var(--text-muted);">(optional)</span>
+          </label>
+          <textarea
+            id="instructionsInput"
+            class="instructions-input"
+            placeholder="Examples:&#10;— Keep the flower beds unchanged&#10;— Don't cover the stepping stones&#10;— Only replace dead grass areas"
+            maxlength="400"
+            aria-describedby="char-hint"
+          ></textarea>
+          <div class="instructions-footer">
+            <span class="instructions-hint" id="char-hint">Tell the AI what to preserve or focus on</span>
+            <span><span id="charCount">0</span>/400</span>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="viz-buttons">
+          <button class="viz-btn viz-btn-primary" id="transformButton" type="button" disabled>
+            &#10022; Visualize with Turf
+          </button>
+          <button class="viz-btn viz-btn-secondary" id="reprocessButton" type="button" disabled>
+            &#8635; Try Again
+          </button>
+        </div>
+
+        <!-- How it works / tips -->
+        <div class="viz-info">
+          <div class="viz-info-block">
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              How It Works
+            </h3>
+            <ol>
+              <li>Upload a clear photo of your yard</li>
+              <li>Add optional notes about what to keep</li>
+              <li>Click <strong>Visualize with Turf</strong> and wait ~30 seconds</li>
+              <li>Drag the slider to compare before and after</li>
+              <li>Download or share your result</li>
+            </ol>
+          </div>
+          <div class="viz-info-block">
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              Tips for Best Results
+            </h3>
+            <ul>
+              <li>Shoot in <strong>natural daylight</strong></li>
+              <li>Get the <strong>full lawn area</strong> in frame</li>
+              <li>Use a <strong>level, straight-on angle</strong></li>
+              <li>Clear the yard of people, pets, vehicles</li>
+              <li>Higher resolution photos give better results</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <img src="images/Texcla-e467a1c.png" alt="Texla Turf" width="36" height="36">
+          Texla Turf
+        </div>
+        <p>Artificial turf installation in Southeast Texas. Residential, commercial, pools, and putting greens.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="visualizer.html">AI Visualizer</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>
+          Rob Rodgers<br>
+          <a href="tel:4095539447">(409) 553-9447</a><br>
+          <a href="mailto:Rob@TexlaTurf.com">Rob@TexlaTurf.com</a><br>
+          Southeast Texas
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Texla Turf. All rights reserved.</span>
+      <span>Southeast Texas</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="visualizer.js"></script>
+</body>
+</html>

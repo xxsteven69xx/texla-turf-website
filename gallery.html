@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="geo.region" content="US-TX">
+  <meta name="geo.placename" content="Beaumont">
+  <meta name="geo.position" content="30.0802;-94.1266">
+  <meta name="ICBM" content="30.0802, -94.1266">
+  <title>Gallery | Texla Turf</title>
+  <meta name="description" content="Photos of our artificial turf installations across Southeast Texas &amp; Southwest Louisiana: residential, commercial, pools, putting greens, and more.">
+  <link rel="canonical" href="https://texlaturf.com/gallery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gallery | Texla Turf">
+  <meta property="og:description" content="Photos of real turf installations across Southeast Texas and Southwest Louisiana.">
+  <meta property="og:url" content="https://texlaturf.com/gallery.html">
+  <meta property="og:image" content="https://texlaturf.com/images/Port%20Arthur%20After-cropped.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery-page__filters {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text-gray);
+      transition: all 0.3s var(--ease);
+      cursor: pointer;
+    }
+    .filter-btn:hover, .filter-btn.--active {
+      border-color: var(--green-bright);
+      color: var(--green-bright);
+      background: rgba(111,191,115,0.08);
+    }
+    /* Gallery — simple 3-col grid, all same size, fade in on scroll */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .gallery-grid .gallery__item {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .gallery-grid .gallery__item.--visible {
+      opacity: 1;
+      transform: none;
+    }
+    .gallery-grid .gallery__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-grid .gallery__item.--hidden {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3px;
+      }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.--open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+    .lightbox__close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      color: var(--white);
+      font-size: 1.5rem;
+      z-index: 201;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav --scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="/" class="nav__logo"><img src="/images/Texcla-e467a1c.png" alt="Texla Turf" class="nav__logo-img"></a><span class="nav__vet">Veteran Owned</span>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="/services.html" class="nav__link">Services</a></li>
+        <li><a href="/gallery.html" class="nav__link" style="color:var(--white)">Gallery</a></li>
+        <li><a href="/visualizer.html" class="nav__link">Visualizer</a></li>
+        <li><a href="/contact.html" class="nav__cta">Get a Quote</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="section" style="padding-top:8rem; padding-bottom:2rem;">
+    <div class="container">
+      <p class="t-label mb-3 reveal">Our Work</p>
+      <h1 class="t-display --xl reveal">Project <em class="t-italic">gallery.</em></h1>
+      <p class="t-body mt-4 reveal" style="max-width:600px;">Real jobs. Real yards. Every photo here is work we did in Southeast Texas &amp; Southwest Louisiana.</p>
+    </div>
+  </section>
+
+  <!-- Gallery Grid with staggered scroll-reveal -->
+  <section class="section" style="padding-top:1rem;">
+
+    <div class="gallery-grid">
+      <div class="gallery__item" data-category="pool">
+        <picture><source srcset="images/540900877_122138063504419858_66533080311153509.webp" type="image/webp"><img src="images/540900877_122138063504419858_66533080311153509.jpg?v=2" alt="Luxury pool deck with diamond-shaped artificial turf inlays, Southeast Texas" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Pool Deck: Diamond Inlays</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/7.webp" type="image/webp"><img src="images/7.jpg" alt="Custom backyard putting green beside swimming pool" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Putting Green: Poolside</span></div>
+      </div>
+      <div class="gallery__item" data-category="pool">
+        <picture><source srcset="images/IMG_8062.webp" type="image/webp"><img src="images/IMG_8062.jpg" alt="Artificial turf installation wrapping around curved pool and stone house" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Full Yard: Pool Surround</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/Port Arthur After-cropped.webp" type="image/webp"><img src="images/Port Arthur After-cropped.jpg" alt="Custom putting green installation at sunset, Port Arthur TX" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Port Arthur: Sunset</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/Mo's House After.webp" type="image/webp"><img src="images/Mo's House After.jpg" alt="Artificial turf putting green winding between crape myrtle trees" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Mo's House: Putting Green</span></div>
+      </div>
+      <div class="gallery__item" data-category="pool">
+        <picture><source srcset="images/Lumberton Pool-4569ea6.webp" type="image/webp"><img src="images/Lumberton Pool-4569ea6.jpg" alt="Luxury pool deck with geometric turf panels, Lumberton TX" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Lumberton: Luxury Pool</span></div>
+      </div>
+      <div class="gallery__item" data-category="commercial">
+        <picture><source srcset="images/11.webp" type="image/webp"><img src="images/11.jpg" alt="Commercial artificial turf installation at POUR entertainment venue" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Commercial: POUR Venue</span></div>
+      </div>
+      <div class="gallery__item" data-category="pool">
+        <picture><source srcset="images/2.webp" type="image/webp"><img src="images/2.jpg" alt="Clean turf installation around pool equipment area" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Pool Equipment Area</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/10.webp" type="image/webp"><img src="images/10.jpg" alt="Freestanding putting green surrounded by pine trees" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Wooded Putting Green</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/9.webp" type="image/webp"><img src="images/9.jpg" alt="Large residential practice putting green with multiple holes" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Practice Putting Green</span></div>
+      </div>
+      <div class="gallery__item" data-category="pool">
+        <picture><source srcset="images/530209493_122136716420419858_80795418461027837.webp" type="image/webp"><img src="images/530209493_122136716420419858_80795418461027837.jpg" alt="Artificial turf with stepping stone pads beside swimming pool" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Pool: Stepping Stones</span></div>
+      </div>
+      <div class="gallery__item" data-category="pool">
+        <picture><source srcset="images/530961097_122136716618419858_22164552761905388.webp" type="image/webp"><img src="images/530961097_122136716618419858_22164552761905388.jpg" alt="Artificial turf meeting natural stone pool coping, clean edge detail" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Detail: Pool Edge</span></div>
+      </div>
+      <div class="gallery__item" data-category="residential">
+        <picture><source srcset="images/550517966_122139736952419858_67027382769233319.webp" type="image/webp"><img src="images/550517966_122139736952419858_67027382769233319.jpg" alt="Fresh artificial turf installation on new construction backyard" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">New Build: Full Backyard</span></div>
+      </div>
+      <div class="gallery__item" data-category="residential">
+        <picture><source srcset="images/8.webp" type="image/webp"><img src="images/8.jpg" alt="Artificial turf garden strip with flower bed border" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Garden Strip</span></div>
+      </div>
+      <div class="gallery__item" data-category="residential">
+        <picture><source srcset="images/4.webp" type="image/webp"><img src="images/4.jpg" alt="Stepping stones leading to custom putting green" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Stepping Stones</span></div>
+      </div>
+      <div class="gallery__item" data-category="specialty">
+        <picture><source srcset="images/587818659_122143160978419858_67549355372156501.webp" type="image/webp"><img src="images/587818659_122143160978419858_67549355372156501.jpg" alt="Two people playing bocce ball on custom artificial turf court" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Bocce Court: Game Day</span></div>
+      </div>
+      <div class="gallery__item" data-category="specialty">
+        <picture><source srcset="images/585391052_122143160930419858_58320967117264215.webp" type="image/webp"><img src="images/585391052_122143160930419858_58320967117264215.jpg" alt="Custom bocce ball court with artificial turf surface" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Bocce Ball Court</span></div>
+      </div>
+      <div class="gallery__item" data-category="residential">
+        <picture><source srcset="images/6.webp" type="image/webp"><img src="images/6.jpg" alt="Narrow side yard artificial turf installation" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Side Strip</span></div>
+      </div>
+      <div class="gallery__item" data-category="commercial">
+        <picture><source srcset="images/554044634_122139737000419858_25072200039391437.webp" type="image/webp"><img src="images/554044634_122139737000419858_25072200039391437.jpg" alt="Turf base preparation and framing under structure" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Under Construction</span></div>
+      </div>
+      <div class="gallery__item" data-category="residential">
+        <picture><source srcset="images/550942074_122139736916419858_61016949392708668.webp" type="image/webp"><img src="images/550942074_122139736916419858_61016949392708668.jpg" alt="Artificial turf strip along side of house" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Side Yard</span></div>
+      </div>
+      <div class="gallery__item" data-category="specialty">
+        <picture><source srcset="images/530543766_122136716552419858_89839410722511937.webp" type="image/webp"><img src="images/530543766_122136716552419858_89839410722511937.jpg" alt="Happy goldendoodle relaxing on pet-friendly artificial turf" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Happy Customer 🐕</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/putting-green-courtyard-wide.webp" type="image/webp"><img src="images/putting-green-courtyard-wide.jpg" alt="Custom putting green with fire pit and brick border at country barn property" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Courtyard Putting Green &amp; Fire Pit</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/putting-green-lakeside.webp" type="image/webp"><img src="images/putting-green-lakeside.jpg" alt="Lakeside putting green with stone border overlooking open water" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Lakeside Putting Green</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/putting-green-courtyard-front.webp" type="image/webp"><img src="images/putting-green-courtyard-front.jpg" alt="Wide view of custom putting green with brick edging in front of country barn" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Courtyard Green: Front View</span></div>
+      </div>
+      <div class="gallery__item" data-category="putting">
+        <picture><source srcset="images/putting-green-firepit-detail.webp" type="image/webp"><img src="images/putting-green-firepit-detail.jpg" alt="Close up of turf with two-tone putting surface wrapping around brick fire pit" loading="lazy"></picture>
+        <div class="gallery__item__overlay"><span class="gallery__item__caption">Fire Pit Detail: Two-Tone Turf</span></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="section viz-cta">
+    <div class="container">
+      <div class="viz-cta__content reveal">
+        <p class="t-label mb-3">See Yours</p>
+        <h2 class="t-display --lg mb-4">What would <em class="t-italic">your yard</em><br>look like with turf?</h2>
+        <p class="t-body mb-6">Upload a photo and find out. Our AI visualizer shows you the finished result in about 30 seconds.</p>
+        <a href="/visualizer.html" class="btn --primary">Try the Visualizer <span class="btn__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name"><img src="/images/Texcla-e467a1c.png" alt="Texla Turf" style="height:28px; width:auto;"></div>
+          <p class="footer__desc">Veteran owned artificial turf installation in Southeast Texas &amp; Southwest Louisiana.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Pages</h4>
+          <ul class="footer__links">
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/gallery.html">Gallery</a></li>
+            <li><a href="/visualizer.html">AI Visualizer</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Contact</h4>
+          <ul class="footer__links">
+            <li><a href="tel:4095539447">(409) 553-9447</a></li>
+            <li><a href="mailto:Rob@TexlaTurf.com">Rob@TexlaTurf.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Service Area</h4>
+          <ul class="footer__links">
+            <li>Beaumont</li>
+            <li>Port Arthur</li>
+            <li>Lumberton</li>
+            <li>Vidor</li>
+            <li>Orange</li>
+            <li>Nederland</li>
+            <li>Lake Charles</li>
+            <li>Sulphur</li>
+            <li>DeQuincy</li>
+            <li>Westlake</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Texla Turf. All rights reserved.</span>
+        <span>Southeast Texas &amp; Southwest Louisiana</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" aria-label="Close">&times;</button>
+    <img src="" alt="">
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Staggered scroll-reveal for gallery items
+    (function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('--visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.gallery-grid .gallery__item').forEach(function(item) {
+        observer.observe(item);
+      });
+    })();
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = lightbox.querySelector('img');
+    document.querySelectorAll('.gallery__item img').forEach(img => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lightbox.classList.add('--open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('--open'));
+  </script>
+</body>
+</html>

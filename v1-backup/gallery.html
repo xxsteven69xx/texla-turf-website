@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Texla Turf | Artificial Turf Projects SE Texas</title>
+  <meta name="description" content="Browse Texla Turf's project gallery — residential lawns, pool areas, putting greens, and pet turf installs across Southeast Texas.">
+  <meta name="author" content="Texla Turf">
+  <meta property="og:title" content="Gallery — Texla Turf">
+  <meta property="og:description" content="Real projects from Texla Turf. Residential lawns, pool surrounds, putting greens, and pet areas in Southeast Texas.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Texla Turf home">
+      <img src="images/Texcla-e467a1c.png" alt="Texla Turf logo" width="40" height="40">
+      Texla Turf
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="visualizer.html">AI Visualizer</a>
+      <a href="contact.html" class="nav-cta">Get a Quote</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Page header -->
+<header class="page-header">
+  <div class="container">
+    <h1>Project Gallery</h1>
+    <p>Real jobs we've done in Southeast Texas. Click any photo to view full size.</p>
+  </div>
+</header>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+  <div class="lightbox-inner">
+    <img src="" alt="" id="lightboxImg">
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+</div>
+
+<main>
+  <section class="section" aria-labelledby="gallery-main">
+    <div class="container">
+
+      <!-- Before/After section -->
+      <div style="margin-bottom: 56px;">
+        <span class="section-label">Side by Side</span>
+        <h2 id="gallery-main" style="margin-bottom: 8px;">Before &amp; After</h2>
+        <p style="color: var(--text-muted); margin-bottom: 28px;">The difference is real. These are the same spots, just before and after we finished the job.</p>
+
+        <!-- Port Arthur -->
+        <div style="margin-bottom: 40px;">
+          <p style="font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">Port Arthur Residential</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-radius: var(--radius); overflow: hidden;" class="ba-grid">
+            <div class="photo-item" data-src="images/Port Arthur Before.jpg" data-alt="Port Arthur yard — before turf installation">
+              <img src="images/Port Arthur Before.jpg" alt="Port Arthur yard before turf — grass with bare patches" loading="lazy">
+              <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+              <span class="photo-badge badge-before">Before</span>
+            </div>
+            <div class="photo-item" data-src="images/Port Arthur After.jpg" data-alt="Port Arthur yard — after turf installation">
+              <img src="images/Port Arthur After.jpg" alt="Port Arthur yard after artificial turf installation" loading="lazy">
+              <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+              <span class="photo-badge badge-after">After</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lumberton Pool -->
+        <div style="margin-bottom: 40px;">
+          <p style="font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">Lumberton Pool Area</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-radius: var(--radius); overflow: hidden;" class="ba-grid">
+            <div class="photo-item" data-src="images/Lumberton Pool Before.jpg" data-alt="Lumberton pool area — before turf">
+              <img src="images/Lumberton Pool Before.jpg" alt="Lumberton pool deck before turf installation" loading="lazy">
+              <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+              <span class="photo-badge badge-before">Before</span>
+            </div>
+            <div class="photo-item" data-src="images/Lumberton Pool-4569ea6.jpg" data-alt="Lumberton pool area — after turf">
+              <img src="images/Lumberton Pool-4569ea6.jpg" alt="Lumberton pool area after artificial turf installation" loading="lazy">
+              <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+              <span class="photo-badge badge-after">After</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mo's House -->
+        <div style="margin-bottom: 40px;">
+          <p style="font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">Mo's House</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-radius: var(--radius); overflow: hidden;" class="ba-grid">
+            <div class="photo-item" data-src="images/Mo's House Before.jpg" data-alt="Mo's house yard — before turf">
+              <img src="images/Mo's House Before.jpg" alt="Residential backyard before artificial turf" loading="lazy">
+              <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+              <span class="photo-badge badge-before">Before</span>
+            </div>
+            <div class="photo-item" data-src="images/Mo's House After.jpg" data-alt="Mo's house yard — after turf">
+              <img src="images/Mo's House After.jpg" alt="Residential backyard after artificial turf installation" loading="lazy">
+              <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+              <span class="photo-badge badge-after">After</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- General gallery -->
+      <div>
+        <span class="section-label">More Projects</span>
+        <h2 style="margin-bottom: 8px;">Recent Work</h2>
+        <p style="color: var(--text-muted); margin-bottom: 28px;">A mix of residential, pool, and commercial installs from the past couple years.</p>
+
+        <div class="photo-grid" id="photoGrid">
+
+          <div class="photo-item" data-src="images/Pool-Area-Turf-May-2023-600x800.webp" data-alt="Pool area turf installation">
+            <img src="images/Pool-Area-Turf-May-2023-600x800.webp" alt="Artificial turf installed around pool area" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/1.jpg" data-alt="Turf installation project">
+            <img src="images/1.jpg" alt="Artificial turf yard installation" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/2.jpg" data-alt="Turf installation project">
+            <img src="images/2.jpg" alt="Residential turf installation" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/3.jpg" data-alt="Turf installation project">
+            <img src="images/3.jpg" alt="Artificial turf lawn" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/4.jpg" data-alt="Turf installation project">
+            <img src="images/4.jpg" alt="Turf installation detail" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/5.jpg" data-alt="Turf installation project">
+            <img src="images/5.jpg" alt="Artificial turf backyard" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/6.jpg" data-alt="Turf installation project">
+            <img src="images/6.jpg" alt="Turf installation project" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/7.jpg" data-alt="Turf installation project">
+            <img src="images/7.jpg" alt="Turf installation project" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/8.jpg" data-alt="Turf installation project">
+            <img src="images/8.jpg" alt="Artificial turf detail" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/9.jpg" data-alt="Turf installation project">
+            <img src="images/9.jpg" alt="Turf lawn installation" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/10.jpg" data-alt="Turf installation project">
+            <img src="images/10.jpg" alt="Residential turf yard" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/11.jpg" data-alt="Turf installation project">
+            <img src="images/11.jpg" alt="Artificial turf installation completed" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/IMG_8062.jpg" data-alt="Dog on artificial turf">
+            <img src="images/IMG_8062.jpg" alt="Dog enjoying artificial turf yard — pet-friendly turf" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/530209493_122136716420419858_80795418461027837.jpg" data-alt="Turf installation project">
+            <img src="images/530209493_122136716420419858_80795418461027837.jpg" alt="Turf installation project" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/530543766_122136716552419858_89839410722511937.jpg" data-alt="Turf installation project">
+            <img src="images/530543766_122136716552419858_89839410722511937.jpg" alt="Turf project detail" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/530961097_122136716618419858_22164552761905388.jpg" data-alt="Turf installation project">
+            <img src="images/530961097_122136716618419858_22164552761905388.jpg" alt="Artificial turf yard installation" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/540900877_122138063504419858_66533080311153509.jpg" data-alt="Turf installation project">
+            <img src="images/540900877_122138063504419858_66533080311153509.jpg" alt="Residential turf install" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/550517966_122139736952419858_67027382769233319.jpg" data-alt="Turf installation project">
+            <img src="images/550517966_122139736952419858_67027382769233319.jpg" alt="Turf installation project" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/550942074_122139736916419858_61016949392708668.jpg" data-alt="Turf installation project">
+            <img src="images/550942074_122139736916419858_61016949392708668.jpg" alt="Artificial turf project" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/554044634_122139737000419858_25072200039391437.jpg" data-alt="Turf installation project">
+            <img src="images/554044634_122139737000419858_25072200039391437.jpg" alt="Turf installation" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/585391052_122143160930419858_58320967117264215.jpg" data-alt="Turf installation project">
+            <img src="images/585391052_122143160930419858_58320967117264215.jpg" alt="Residential turf installation" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/587245844_122143160906419858_65670596810816180.jpg" data-alt="Turf installation project">
+            <img src="images/587245844_122143160906419858_65670596810816180.jpg" alt="Turf yard project" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+          <div class="photo-item" data-src="images/587818659_122143160978419858_67549355372156501.jpg" data-alt="Turf installation project">
+            <img src="images/587818659_122143160978419858_67549355372156501.jpg" alt="Completed turf installation" loading="lazy">
+            <div class="photo-overlay"><span class="photo-overlay-icon">&#x26F6;</span></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner" aria-labelledby="gallery-cta-heading">
+    <div class="container">
+      <h2 id="gallery-cta-heading">Want to see what your yard would look like?</h2>
+      <p>Try our free AI visualizer — upload a photo and see it with turf in about 30 seconds.</p>
+      <div class="cta-actions">
+        <a href="visualizer.html" class="btn btn-white btn-lg">Try the Visualizer</a>
+        <a href="contact.html" class="btn btn-outline" style="color: white; border-color: rgba(255,255,255,0.6);">Get a Quote</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <img src="images/Texcla-e467a1c.png" alt="Texla Turf" width="36" height="36">
+          Texla Turf
+        </div>
+        <p>Artificial turf installation in Southeast Texas. Residential, commercial, pools, and putting greens.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="visualizer.html">AI Visualizer</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>
+          Rob Rodgers<br>
+          <a href="tel:4095539447">(409) 553-9447</a><br>
+          <a href="mailto:Rob@TexlaTurf.com">Rob@TexlaTurf.com</a><br>
+          Southeast Texas
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Texla Turf. All rights reserved.</span>
+      <span>Southeast Texas</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  /* Gallery lightbox */
+  (function () {
+    'use strict';
+
+    const lightbox    = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn    = document.getElementById('lightboxClose');
+    const prevBtn     = document.getElementById('lightboxPrev');
+    const nextBtn     = document.getElementById('lightboxNext');
+
+    const items = Array.from(document.querySelectorAll('.photo-item'));
+    let current = 0;
+
+    function open(index) {
+      current = index;
+      const item = items[current];
+      const src = item.dataset.src || item.querySelector('img').src;
+      const alt = item.dataset.alt || item.querySelector('img').alt || '';
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function close() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      items[current].focus();
+    }
+
+    function prev() {
+      current = (current - 1 + items.length) % items.length;
+      open(current);
+    }
+
+    function next() {
+      current = (current + 1) % items.length;
+      open(current);
+    }
+
+    items.forEach((item, i) => {
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
+      item.setAttribute('aria-label', item.dataset.alt || item.querySelector('img').alt || 'View photo');
+      item.addEventListener('click', () => open(i));
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+      });
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', prev);
+    nextBtn.addEventListener('click', next);
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) close();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') next();
+    });
+  })();
+</script>
+</body>
+</html>

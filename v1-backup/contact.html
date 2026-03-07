@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Texla Turf | Get a Free Quote</title>
+  <meta name="description" content="Contact Texla Turf for a free quote on artificial turf installation. Call Rob Rodgers at (409) 553-9447 or send a message. Southeast Texas.">
+  <meta name="author" content="Texla Turf">
+  <meta property="og:title" content="Contact Texla Turf — Free Quote">
+  <meta property="og:description" content="Get a free quote for artificial turf installation in Southeast Texas. Call or message Rob Rodgers directly.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Texla Turf home">
+      <img src="images/Texcla-e467a1c.png" alt="Texla Turf logo" width="40" height="40">
+      Texla Turf
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="visualizer.html">AI Visualizer</a>
+      <a href="contact.html" class="nav-cta">Get a Quote</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Page header -->
+<header class="page-header">
+  <div class="container">
+    <h1>Get a Free Quote</h1>
+    <p>Tell us about your project. We'll get back to you same day.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- Form -->
+        <div class="contact-form-wrap">
+          <h2 id="contact-heading">Send a Message</h2>
+          <p class="lead">Fill out the form and Rob will follow up. Or skip the form and just call — (409) 553-9447.</p>
+
+          <!-- Success state (shown after submit) -->
+          <div class="form-success" id="formSuccess" role="alert">
+            <h3>Message sent.</h3>
+            <p>Rob will be in touch soon. If you need to reach him right away, call (409) 553-9447.</p>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  autocomplete="given-name"
+                  required
+                  aria-required="true"
+                  placeholder="John"
+                >
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  autocomplete="family-name"
+                  required
+                  aria-required="true"
+                  placeholder="Smith"
+                >
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                  placeholder="john@example.com"
+                >
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone <span style="font-weight: 400; color: var(--text-muted);">(optional)</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  autocomplete="tel"
+                  placeholder="(409) 555-1234"
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Type of Project <span aria-hidden="true">*</span></label>
+              <select id="service" name="service" required aria-required="true">
+                <option value="" disabled selected>Select one...</option>
+                <option value="residential">Residential Yard</option>
+                <option value="pool">Pool Area</option>
+                <option value="putting-green">Putting Green</option>
+                <option value="pet">Pet Area</option>
+                <option value="commercial">Commercial Property</option>
+                <option value="maintenance">Maintenance / Repair</option>
+                <option value="removal">Removal &amp; Replacement</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Details <span aria-hidden="true">*</span></label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                aria-required="true"
+                placeholder="Tell us about your project — rough size, location (city/town), what you're trying to accomplish, any specific requirements or concerns."
+              ></textarea>
+            </div>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                Send Message
+              </button>
+              <p class="form-note">We typically respond within a few hours. No spam, no mailing lists.</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact info -->
+        <aside class="contact-info-card" aria-labelledby="contact-info-heading">
+          <h3 id="contact-info-heading">Contact Info</h3>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.07 6.07l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.97 16.92z"/>
+              </svg>
+            </div>
+            <div class="contact-detail-text">
+              <strong>Phone</strong>
+              <a href="tel:4095539447">(409) 553-9447</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="contact-detail-text">
+              <strong>Email</strong>
+              <a href="mailto:Rob@TexlaTurf.com">Rob@TexlaTurf.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="contact-detail-text">
+              <strong>Owner</strong>
+              <p>Rob Rodgers</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                <circle cx="12" cy="9" r="2.5"/>
+              </svg>
+            </div>
+            <div class="contact-detail-text">
+              <strong>Location</strong>
+              <p>Southeast Texas</p>
+            </div>
+          </div>
+
+          <div class="service-area-note">
+            <strong style="color: var(--gray-800); display: block; margin-bottom: 4px;">Service Area</strong>
+            We work throughout Southeast Texas — Beaumont, Port Arthur, Orange, Lumberton, Silsbee, Vidor, Nederland, Groves, and surrounding areas. If you're outside that area, reach out anyway and we'll let you know.
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <img src="images/Texcla-e467a1c.png" alt="Texla Turf" width="36" height="36">
+          Texla Turf
+        </div>
+        <p>Artificial turf installation in Southeast Texas. Residential, commercial, pools, and putting greens.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="visualizer.html">AI Visualizer</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>
+          Rob Rodgers<br>
+          <a href="tel:4095539447">(409) 553-9447</a><br>
+          <a href="mailto:Rob@TexlaTurf.com">Rob@TexlaTurf.com</a><br>
+          Southeast Texas
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Texla Turf. All rights reserved.</span>
+      <span>Southeast Texas</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  /* Contact form — static handler (no backend yet) */
+  (function () {
+    'use strict';
+
+    const form       = document.getElementById('contactForm');
+    const submitBtn  = document.getElementById('submitBtn');
+    const successBox = document.getElementById('formSuccess');
+
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Basic validation
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#ef4444';
+          valid = false;
+        } else {
+          field.style.borderColor = '';
+        }
+      });
+
+      if (!valid) {
+        const first = form.querySelector('[required]:placeholder-shown, [required][value=""]');
+        if (first) first.focus();
+        return;
+      }
+
+      // Gather data (for when backend is hooked up)
+      const data = {
+        firstName: form.firstName.value.trim(),
+        lastName:  form.lastName.value.trim(),
+        email:     form.email.value.trim(),
+        phone:     form.phone.value.trim(),
+        service:   form.service.value,
+        message:   form.message.value.trim(),
+      };
+      console.log('Form data:', data);
+
+      // Show success
+      submitBtn.disabled = true;
+      form.style.display = 'none';
+      successBox.classList.add('visible');
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Clear error highlight on input
+    form.querySelectorAll('input, select, textarea').forEach(field => {
+      field.addEventListener('input', () => { field.style.borderColor = ''; });
+    });
+  })();
+</script>
+</body>
+</html>
